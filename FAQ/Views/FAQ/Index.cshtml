@@ -1,0 +1,68 @@
+﻿<!--
+Virginia Villalobos
+COP4813.0M1
+FAQ Filtering App
+
+FAQ/Index.cshtml
+    This page displays the questions based on the selected filters
+
+-->
+@model List<Question>
+
+@{
+    ViewData["Title"] = "FAQ";
+}
+
+<div class="col-md-4">
+    <ul class="list-group">
+        <!--Return all of the categories in a list group box-->
+        @if (ViewBag.Categories != null)
+        {
+            foreach (var category in ViewBag.Categories)
+            {
+                <li class="list-group-item">
+                        <a class="link" asp-controller="FAQ" asp-action="Index"
+                        asp-route-categoryId="@category.CategoryId"
+                        asp-route-topicId="@ViewBag.SelectedTopic">
+                        @category.Name</a>
+                    </li>
+            }
+        }
+    </ul>
+</div>
+<div class="col-md-8">
+    <div class="row">
+        <nav class="navbar">
+            <!--return all of the topics in a navbar-->
+            <a class="navbar-brand" href="/">All FAQs</a>
+            @foreach (var topic in ViewBag.Topics)
+            {
+                <a class="link" asp-controller="FAQ" asp-action="Index"
+                   asp-route-topicId="@topic.TopicId"
+                   asp-route-categoryId="@ViewBag.SelectedCategory">
+                    @topic.Name
+                </a>
+            }
+        </nav>
+    </div>
+    <div class="row">
+        <table class="table">
+            <tbody>
+                <!--return the filtered list of questions-->
+                @foreach (var ques in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@ques.QuestionText</strong> @ques.Answer
+                            <div class="row">
+                                <div class="col">Topic: @ques.Topic.Name</div>
+                                <div class="col">Category: @ques.Category.Name</div>
+                            </div>
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
